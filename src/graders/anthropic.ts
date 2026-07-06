@@ -71,7 +71,7 @@ export function parseJudgment(raw: string): {
 } {
   const start = raw.indexOf('{');
   const end = raw.lastIndexOf('}');
-  if (start === -1 || end <= start) throw new Error(`No JSON object in grader output`);
+  if (start === -1 || end <= start) throw new Error('No JSON object in grader output');
   const obj = JSON.parse(raw.slice(start, end + 1)) as Record<string, unknown>;
   if (!Array.isArray(obj.criteria) || typeof obj.feedback !== 'string') {
     throw new Error('Grader JSON missing criteria[] or feedback');

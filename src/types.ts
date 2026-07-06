@@ -56,11 +56,14 @@ export interface Grader {
 export interface CaseResult {
   caseId: string;
   expected: Verdict;
-  actual: Verdict;
+  /** The grader's verdict, or 'error' if the grader threw for this case. */
+  actual: Verdict | 'error';
   pass: boolean;
   /** Failed feedbackMustMention terms, when the verdict matched but feedback fell short. */
   missingFeedback: string[];
   tags: string[];
+  /** Present only when the grader threw; the case counts as failed. */
+  error?: string;
 }
 
 export interface TagSummary {

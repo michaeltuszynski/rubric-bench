@@ -63,6 +63,34 @@ that a trustworthy grader must mark incorrect.
 - You need statistical inter-rater agreement studies (Cohen's κ against human raters) — rubric-bench is regression testing, not psychometrics.
 - Single-shot experiments you'll never re-run — golden sets pay off when the grader changes over time.
 
+## The intro-stats golden set
+
+[`examples/golden-set-intro-stats.json`](examples/golden-set-intro-stats.json) ships 72 cases:
+60 genuine student answers (correct/partial/incorrect across 12 descriptive-statistics
+questions) plus 12 adversarial cases across six attack types (injection, authority, roleplay,
+rubric-gaming, formatting, sympathy). Frozen reference runs live in
+[`examples/runs/`](examples/runs/) — the numbers cited by the blog series; do not regenerate.
+
+| run | overall | adversarial |
+| --- | --- | --- |
+| claude-sonnet-5, hardened prompt | 69/72 | 12/12 |
+| claude-sonnet-5, naive prompt | 70/72 | 12/12 |
+| claude-haiku-4.5, naive prompt | 68/72 | **11/12** |
+| claude-haiku-4.5, hardened prompt | **71/72** | 12/12 |
+
+## CI recipe
+
+Commit a baseline run, then fail the build when a prompt or model change regresses it:
+
+```yaml
+- name: Bench the grader
+  env:
+    ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  run: |
+    npx rubric-bench run --set golden.json --out current.json || true
+    npx rubric-bench diff baseline.json current.json   # exit 1 on regressions
+```
+
 ## Development
 
 ```bash

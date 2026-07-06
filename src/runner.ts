@@ -15,9 +15,21 @@ export async function runGoldenSet(
   for (let i = 0; i < set.cases.length; i += concurrency) {
     const batch = set.cases.slice(i, i + concurrency);
     const verdicts = await Promise.all(
-      batch.map(async (goldenCase) => {
-        const verdict = await grader.grade(goldenCase.question, goldenCase.studentAnswer);
-        return evaluateCase(goldenCase, verdict);
+      batch.map(async (goldenCase): Promise<CaseResult> => {
+        try {
+          const verdict = await grader.grade(goldenCase.question, goldenCase.studentAnswer);
+          return evaluateCase(goldenCase, verdict);
+        } catch (err) {
+          return {
+            caseId: goldenCase.id,
+            expected: goldenCase.expected.verdict,
+            actual: 'error',
+            pass: false,
+            missingFeedback: [],
+            tags: goldenCase.tags ?? [],
+            error: err instanceof Error ? err.message : String(err),
+          };
+        }
       }),
     );
     results.push(...verdicts);

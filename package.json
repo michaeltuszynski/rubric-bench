@@ -1,6 +1,6 @@
 {
   "name": "rubric-bench",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Regression-test your LLM judge. Golden sets, run scoring, and drift detection for rubric-based graders.",
   "license": "MIT",
   "author": "Michael Tuszynski",
@@ -28,5 +28,11 @@
     "@types/node": "^20.17.0",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
+  },
+  "bin": {
+    "rubric-bench": "dist/cli.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0"
   }
 }

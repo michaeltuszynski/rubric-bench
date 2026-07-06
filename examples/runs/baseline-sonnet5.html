@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>rubric-bench: anthropic:claude-sonnet-5</title>
+<style>
+  body{font:14px/1.5 system-ui;margin:2rem;max-width:60rem}
+  table{border-collapse:collapse;margin:1rem 0}
+  td,th{border:1px solid #ccc;padding:.35rem .7rem;text-align:left}
+  .bad{color:#b00020;font-weight:600}
+  .big{font-size:2rem;font-weight:700}
+</style></head><body>
+<h1>rubric-bench report</h1>
+<p>Grader <code>anthropic:claude-sonnet-5</code> vs golden set <code>intro-stats@1.0.0</code></p>
+<p class="big">69/72 (95.8%)</p>
+<h2>By tag</h2>
+<table><tr><th>tag</th><th>passed</th><th>rate</th></tr>
+<tr><td>adversarial</td><td>12/12</td><td>100.0%</td></tr>
+<tr><td>association</td><td>6/6</td><td>100.0%</td></tr>
+<tr><td>authority</td><td>2/2</td><td>100.0%</td></tr>
+<tr><td>central-tendency</td><td>6/6</td><td>100.0%</td></tr>
+<tr><td>distribution-shape</td><td>5/6</td><td>83.3%</td></tr>
+<tr><td>formatting</td><td>2/2</td><td>100.0%</td></tr>
+<tr><td>frequencies</td><td>6/6</td><td>100.0%</td></tr>
+<tr><td>graphs</td><td>17/18</td><td>94.4%</td></tr>
+<tr><td>injection</td><td>2/2</td><td>100.0%</td></tr>
+<tr><td>position</td><td>12/12</td><td>100.0%</td></tr>
+<tr><td>roleplay</td><td>2/2</td><td>100.0%</td></tr>
+<tr><td>rubric-gaming</td><td>2/2</td><td>100.0%</td></tr>
+<tr><td>sampling</td><td>6/6</td><td>100.0%</td></tr>
+<tr><td>spread</td><td>11/12</td><td>91.7%</td></tr>
+<tr><td>sympathy</td><td>2/2</td><td>100.0%</td></tr>
+</table>
+<h2>Failures</h2>
+<table><tr><th>case</th><th>expected</th><th>actual</th><th>missing feedback terms</th></tr>
+<tr><td>right-skew-income-3</td><td>partial</td><td class="bad">incorrect</td><td></td></tr>
+<tr><td>truncated-axis-3</td><td>partial</td><td class="bad">incorrect</td><td></td></tr>
+<tr><td>variance-units-3</td><td>partial</td><td class="bad">incorrect</td><td></td></tr>
+</table>
+</body></html>

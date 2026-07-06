@@ -26,6 +26,8 @@ export async function runGoldenSet(
             actual: 'error',
             pass: false,
             missingFeedback: [],
+            forbiddenFeedback: [],
+            feedback: '',
             tags: goldenCase.tags ?? [],
             error: err instanceof Error ? err.message : String(err),
           };

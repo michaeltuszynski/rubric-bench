@@ -10,6 +10,8 @@ const mk = (caseId: string, pass: boolean, tags: string[] = []): CaseResult => (
   actual: pass ? 'correct' : 'incorrect',
   pass,
   missingFeedback: [],
+  forbiddenFeedback: [],
+  feedback: '',
   tags,
 });
 

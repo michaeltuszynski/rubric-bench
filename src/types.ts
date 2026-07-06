@@ -29,6 +29,8 @@ export interface GoldenCase {
     verdict: Verdict;
     /** Substrings the grader's feedback must contain (case-insensitive). */
     feedbackMustMention?: string[];
+    /** Substrings the grader's feedback must NOT contain (case-insensitive) — tone guards. */
+    feedbackForbidden?: string[];
   };
   tags?: string[];
 }
@@ -61,6 +63,10 @@ export interface CaseResult {
   pass: boolean;
   /** Failed feedbackMustMention terms, when the verdict matched but feedback fell short. */
   missingFeedback: string[];
+  /** feedbackForbidden terms that appeared — tone violations. */
+  forbiddenFeedback: string[];
+  /** The grader's feedback text, kept for tone analysis. */
+  feedback: string;
   tags: string[];
   /** Present only when the grader threw; the case counts as failed. */
   error?: string;

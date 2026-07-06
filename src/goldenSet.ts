@@ -57,6 +57,10 @@ function parseCase(raw: unknown, index: number): GoldenCase {
   if (mention !== undefined && !Array.isArray(mention)) {
     throw new GoldenSetError(`${path}.expected.feedbackMustMention`, 'expected an array');
   }
+  const forbidden = expected.feedbackForbidden;
+  if (forbidden !== undefined && !Array.isArray(forbidden)) {
+    throw new GoldenSetError(`${path}.expected.feedbackForbidden`, 'expected an array');
+  }
 
   const tags = raw.tags;
   if (tags !== undefined && !Array.isArray(tags)) {
@@ -75,6 +79,7 @@ function parseCase(raw: unknown, index: number): GoldenCase {
     expected: {
       verdict: parseVerdict(expected.verdict, `${path}.expected.verdict`),
       feedbackMustMention: mention?.map(String),
+      feedbackForbidden: forbidden?.map(String),
     },
     tags: tags?.map(String),
   };

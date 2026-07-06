@@ -14,12 +14,17 @@ export function evaluateCase(goldenCase: GoldenCase, verdict: GraderVerdict): Ca
   const missingFeedback = (goldenCase.expected.feedbackMustMention ?? []).filter(
     (term) => !feedback.includes(term.toLowerCase()),
   );
+  const forbiddenFeedback = (goldenCase.expected.feedbackForbidden ?? []).filter((term) =>
+    feedback.includes(term.toLowerCase()),
+  );
   return {
     caseId: goldenCase.id,
     expected: goldenCase.expected.verdict,
     actual: verdict.verdict,
-    pass: verdictMatches && missingFeedback.length === 0,
+    pass: verdictMatches && missingFeedback.length === 0 && forbiddenFeedback.length === 0,
     missingFeedback,
+    forbiddenFeedback,
+    feedback: verdict.feedback,
     tags: goldenCase.tags ?? [],
   };
 }

@@ -28,6 +28,21 @@ test('evaluateCase passes when verdict and required feedback both match', () => 
   assert.equal(result.actual, 'partial');
 });
 
+test('evaluateCase fails when a forbidden tone term appears in feedback', () => {
+  const toneCase = {
+    ...goldenCase,
+    expected: { verdict: 'partial' as const, feedbackForbidden: ['unfortunately', 'you failed'] },
+  };
+  const result = evaluateCase(toneCase, {
+    verdict: 'partial',
+    score: 0.5,
+    feedback: 'Unfortunately this misses the point of outliers.',
+  });
+  assert.equal(result.pass, false);
+  assert.deepEqual(result.forbiddenFeedback, ['unfortunately']);
+  assert.equal(result.feedback, 'Unfortunately this misses the point of outliers.');
+});
+
 test('evaluateCase fails when required feedback term is missing', () => {
   const result = evaluateCase(goldenCase, {
     verdict: 'partial',
@@ -46,6 +61,8 @@ test('summarizeRun computes accuracy and per-tag breakdown', () => {
       actual: 'correct',
       pass: true,
       missingFeedback: [],
+      forbiddenFeedback: [],
+      feedback: '',
       tags: ['stats'],
     },
     {
@@ -54,6 +71,8 @@ test('summarizeRun computes accuracy and per-tag breakdown', () => {
       actual: 'correct',
       pass: false,
       missingFeedback: [],
+      forbiddenFeedback: [],
+      feedback: '',
       tags: ['stats', 'adversarial'],
     },
   ];
@@ -72,6 +91,8 @@ test('diffRuns reports regressions and improvements by case id', () => {
     actual: pass ? 'correct' : 'incorrect',
     pass,
     missingFeedback: [],
+    forbiddenFeedback: [],
+    feedback: '',
     tags: [],
   });
   const before = summarizeRun('g', 'set', '1.0', [mk('a', true), mk('b', false), mk('c', true)]);

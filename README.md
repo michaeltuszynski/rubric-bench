@@ -20,7 +20,15 @@ golden set (JSON)  ──►  runGoldenSet(grader)  ──►  RunSummary  ─�
 ## Install
 
 ```bash
-npm install rubric-bench
+npm install github:michaeltuszynski/rubric-bench
+```
+
+Or try it offline from a clone, no API key needed:
+
+```bash
+git clone https://github.com/michaeltuszynski/rubric-bench && cd rubric-bench
+npm install && npm run build
+node dist/cli.js diff examples/runs/naive-prompt-haiku45.json examples/runs/hardened-prompt-haiku45.json
 ```
 
 ## Quickstart

@@ -21,7 +21,8 @@
     "test": "tsx --test test/*.test.ts",
     "lint": "biome check .",
     "typecheck": "tsc --noEmit",
-    "build": "tsc"
+    "build": "tsc",
+    "prepare": "tsc"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
